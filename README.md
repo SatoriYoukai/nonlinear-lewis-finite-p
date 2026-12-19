@@ -18,7 +18,11 @@ The [Lean project](lean/README.md) verifies selected scalar estimates on finite 
 | Section 3, Lemma 4, positivity, integrability and the entropy bound | [Lewis.entropy_weights](lean/Lewis/EntropyWeights.lean) |
 | Section 5, the pointwise bound (12) and the cutoff estimate (14) | [Lewis.synthesis_pointwise](lean/Lewis/Synthesis.lean), [Lewis.cutoff_bound](lean/Lewis/Cutoff.lean), [Lewis.local_estimate](lean/Lewis/LocalEstimate.lean) |
 
-The restriction on the supply weights is compatible with the perturbation at the start of Section 2. The passage to the limit is part of the written proof. Neither Theorem 1 nor Theorem 2 is formalized end to end. In particular the martingale argument, the full large-exponent estimate, the passage to the vector-valued comparison and metric embedding, the endpoint theorem used at $p=1$, and the matching examples remain outside the verified scope.
+### Conditional vector comparison
+
+[The new comparison theorem](lean/Bridge/Finite.lean) verifies the reduction in Section 6 for arbitrary finite-dimensional real $\ell_p$ point sets, for every $1<p<\infty$. It assumes the scalar estimate (9) in Section 5 for exponents above two. This hypothesis remains open in the Lean project. The comparison constant is fixed before the graph, coordinate dimension, edge weights and vectors. A [perturbation argument](lean/Bridge/Perturb.lean) removes the strict positivity restriction on the off-diagonal supply weights and allows repeated vectors in the conclusion. For $p=2$, the comparison is proved unconditionally with constant one.
+
+The formalization does not yet establish either Theorem 1 or Theorem 2 in full. Its remaining obligations include the martingale argument and the proof of (9), the passage to $L_p([0,1])$, metric embedding, the external endpoint theorem for $p=1$ and the matching examples.
 
 ## Reproducing the checks
 
@@ -41,15 +45,15 @@ The Lean project pins Lean 4.33.1 and the Mathlib revision in [lakefile.toml](le
 ```sh
 cd lean
 lake exe cache get
-lake build Lewis
+lake build Bridge
 lake env lean Audit.lean
+lake env lean BridgeAudit.lean
 ```
 
-[Audit.lean](lean/Audit.lean) reports the axioms of the listed declarations. The allowed set is `propext`, `Classical.choice` and `Quot.sound`. See the [project instructions](lean/README.md) for details.
+[Audit.lean](lean/Audit.lean) and [BridgeAudit.lean](lean/BridgeAudit.lean) report the axioms of the listed declarations. The allowed set is `propext`, `Classical.choice` and `Quot.sound`. See the [project instructions](lean/README.md) for details.
 
-A clean project build and a separate source-by-source check succeeded with the pinned dependencies already available. All 45 axiom reports listed exactly the three permitted axioms. A fresh network download of the dependency cache was not tested.
+A clean project build and a separate source-by-source check succeeded with the pinned dependencies already available. All 73 axiom reports listed exactly the three permitted axioms. A fresh network download of the dependency cache was not tested.
 
 ## Contributions
 
 Siyuan Li set the research goals and acceptance criteria. OpenAI’s Codex, using GPT models, developed the mathematical arguments, prepared the text and Lean source, and carried out internal checks. No independent human peer review is claimed.
-
