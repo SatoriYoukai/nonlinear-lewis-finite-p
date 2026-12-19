@@ -1,0 +1,728 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Euclidean distortion of finite subsets of Lp at fixed finite exponents}}
+\setlength{\emergencystretch}{1.8em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\diff}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_\pi}
+\newcommand{\en}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\title{Euclidean distortion of finite subsets of $L_p$\\
+at fixed finite exponents}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+For every fixed $1\le p<\infty$, the largest Euclidean distortion of
+an $n$-point subset of $L_p$ is of order
+$(\log n)^{|1/2-1/p|}$. This answers the finite-exponent part of a
+question of Naor and Ren. For $1<p<\infty$ we compare two graph
+Dirichlet forms on $L_p$-valued functions by factoring through
+the square root of a single graph Laplacian. Below exponent two an
+obstacle argument permits the choice of edge lengths subject to a local
+mass constraint. Above two we construct edge lengths by integrating
+Hellinger distances between rows of squared resolvents. The row entropy
+of the resolvent controls the total mass of these lengths, and a
+reverse martingale estimate controls the associated Riesz transform.
+The endpoint $p=1$ follows from the theorem of Chang, Naor and Ren.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite metric space $(M,d)$ let $c_2(M)$ denote the infimum of
+the numbers $C\ge1$ for which there is a map $F$ into a real Hilbert
+space satisfying
+\[
+ d(x,y)\le\|F(x)-F(y)\|\le C d(x,y)\qquad(x,y\in M).
+\]
+For $1\le p<\infty$ we use the real space $L_p=L_p([0,1],dt)$
+with its norm metric and set
+\[
+ c_2^n(L_p)=\sup\{c_2(M): M\subset L_p,\ 2\le |M|\le n\}.
+\]
+Every finite Hilbert image can be realized isometrically in $L_2$.
+Indeed, after translating one point to zero, identify its linear span
+with a Euclidean space and use normalized indicators of disjoint intervals.
+All logarithms are natural unless a base is specified. The notation
+$A\lesssim_p B$ allows a multiplicative constant depending only on $p$.
+
+\begin{theorem}\label{thm:main}
+For every real $1\le p<\infty$ there exist constants
+$0<b_p\le B_p<\infty$ such that for every integer $n\ge2$,
+\[
+ b_p(\log n)^{|1/2-1/p|}
+ \le c_2^n(L_p)\le B_p(\log n)^{|1/2-1/p|}.
+\]
+\end{theorem}
+
+Naor and Ren posed the nonlinear Lewis problem in
+\cite[Question~1.3]{NR}. Theorem~\ref{thm:main} concerns its fixed
+finite exponents. The lower bounds are known
+\cite[(1.5)]{NR}. We include elementary examples in
+Section~\ref{sec:lower}. At $p=1$ the upper bound is due to
+Chang, Naor and Ren \cite[Theorem~20]{CNR}. Their negative type
+theorem also gives an $O(\sqrt{\log n})$ bound for $1<p<2$.
+For $2<p<\infty$, Naor and Ren established an
+$O_p(\sqrt{\log n}\log\log n)$ bound for $n\ge3$
+\cite[Theorem~1.1]{NR}. The new assertion here is the upper bound
+at every $1<p<\infty$ with $p\ne2$.
+
+We first describe the two roles played by the edge lengths in the proof.
+On a finite set $V$ orient each unordered pair $e=\{x,y\}$ arbitrarily
+and write $\diff_e f=f(x)-f(y)$. For nonnegative pair weights $A$ put
+\[
+ \en_A(f)=\sum_e A_e\|\diff_e f\|^2 .
+\]
+For scalar functions the norm is the absolute value. Write $D\preceq B$
+if $\en_D(f)\le\en_B(f)$ for every real $f$ on $V$. In particular, the
+supports of the two systems of weights may be disjoint.
+
+\begin{theorem}\label{thm:comparison}
+Let $N=|V|\ge2$, $1<p<\infty$ and $D\preceq B$. For every map
+$f\colon V\to L_p$,
+\begin{equation}\label{eq:comparison}
+ \en_D(f)\lesssim_p(\log N)^{|1-2/p|}\en_B(f).
+\end{equation}
+\end{theorem}
+
+Choose a positive vertex measure $\pi$ and let $H$ be the square root
+of the $B$-Laplacian relative to $\pi$. We estimate a scalar gradient
+$\diff_e f/\rho_e$ in the measure $D_e\rho_e^2$. At exponent two the
+lengths $\rho_e$ cancel and the resulting squared norm is bounded by
+$\|Hf\|_2^2$. At an exponent below two, the same norm comparison holds
+if the mass of the edges at each vertex is bounded by its $\pi$-mass.
+We will choose the lengths in this estimate to be actual $L_p$
+distances. At an exponent above two we construct a different family of
+lengths whose total edge mass is controlled by the total vertex mass
+times $\log N$. The construction works simultaneously for all
+$D\preceq B$. Duality on the $B$-edges lets us use one comparison in
+each direction. The only logarithmic factor comes from changing the
+exponent on the edge space with the second family of lengths.
+
+\subsection*{From energy to distances}
+We recall the separation argument for the Euclidean distortion
+criterion of Linial, London and Rabinovich \cite{LLR}. Given nonzero
+distances $d_e$ between distinct vertices, suppose that for every
+$D\preceq B$ one has
+\begin{equation}\label{eq:duality}
+ \sum_e D_e d_e^2\le C^2\sum_e B_e d_e^2
+\end{equation}
+with the same $C\ge1$. Then $c_2(V,d)\le C$. Indeed the cone of
+squared Hilbert distances consists of sums of vectors
+$(|\diff_e g|^2)_e$ over scalar functions $g$. It is closed, since
+after fixing one vertex at the origin we can recover the Gram matrix
+of the remaining images continuously by polarization. If the cone
+missed the compact box $\prod_e[d_e^2,C^2d_e^2]$, strict separation
+would give a functional nonnegative on the cone and strictly negative
+throughout the box. Write its coefficients as $B-D$ using the positive
+and negative parts. The cone condition says $D\preceq B$, and taking
+the maximum over the box contradicts \eqref{eq:duality}. This proves
+the criterion. Applied to Theorem~\ref{thm:comparison} it gives the
+upper bound in Theorem~\ref{thm:main} for $1<p<\infty$.
+
+\section{An obstacle estimate below exponent two}\label{sec:obstacle}
+
+We can assume the graph of the positive $B$-weights is connected.
+Indeed one can increase all the weights by an arbitrarily small
+positive number and pass to the limit in \eqref{eq:comparison}.
+Write $m=\sum_x\pi_x$, with $\pi_x>0$ for all $x$. Norms on vertices
+use this measure. Define
+\[
+ (Lf)(x)=\pi_x^{-1}\sum_{y\ne x} B_{xy}(f(x)-f(y)),
+ \qquad H=L^{1/2},\qquad R_t=(I+tL)^{-1}\quad(t\ge0).
+\]
+Here $L$ is positive semidefinite and self-adjoint in $\ell_2(\pi)$.
+In particular
+\[
+ \ip{Hf}{Hg}=\ip{f}{Lg}=\sum_e B_e\diff_e f\,\diff_e g .
+\]
+The kernel of $H$ consists of the constants. We write $H^\dagger$
+for its inverse on their orthogonal complement, extended by zero
+on the constants. Edge sums with weights omit edges of weight zero.
+
+The following lemma uses the obstacle method of Chen, Jiang, Li and Li
+\cite{CJLL}. See also Wang \cite{W} for normalized graphs and
+Ba\~nuelos, Hormozi and Volberg \cite{BHV} for related operator
+estimates. We give the proof for two arbitrary forms under
+$D\preceq B$. The incidence condition in the lemma is what permits
+us to discard the edges touching the support of the obstacle correction.
+
+\begin{lemma}\label{lem:low}
+Suppose $D\preceq B$, $\rho_e>0$ on the support of $D$, and
+$\sum_{e\ni x}D_e\rho_e^2\le\pi_x$ for every $x$. If $1<q<2$, then
+\begin{equation}\label{eq:low}
+ \sum_e D_e\rho_e^2
+ \left|\frac{\diff_e f}{\rho_e}\right|^q
+ \le \frac{2}{q-1}\|Hf\|_q^q.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The matrices $R_t$ are stochastic. They preserve constants, and
+if $(I+tL)v\ge0$, evaluating at a minimum shows $v\ge0$.
+For $t>0$ a zero minimum would propagate to every neighbor and
+hence to the whole graph. Applying this to the coordinate vectors
+on the right gives strict positivity of the entries of $R_t$.
+On each eigenspace, scalar integration yields
+\[
+ H=c\int_0^\infty (I-R_t)t^{-3/2}\dd t,\qquad
+ c^{-1}=\int_0^\infty\frac{v^{-1/2}}{1+v}\dd v .
+\]
+Consequently $\ip{a}{Hb}\ge0$ whenever
+$(a_x-a_y)(b_x-b_y)\ge0$ for all $x,y$. In fact, reversibility gives
+\[
+ \ip{a}{(I-R_t)b}
+ =\frac12\sum_{x,y}\pi_x R_t(x,y)(a_x-a_y)(b_x-b_y).
+\]
+
+Fix $\lambda>0$ and choose $u$ minimizing
+\[
+ \tfrac12\ip{u-f}{H(u-f)}+\lambda\sum_x\pi_x|u_x|.
+\]
+The objective is continuous and coercive. Write $h=Hf$ and $b=H(f-u)$.
+The one-sided derivatives in coordinate $x$ give $|b_x|\le\lambda$,
+with $b_x=\lambda\operatorname{sgn}(u_x)$ whenever $u_x\ne0$.
+Thus $(b_x-b_y)(u_x-u_y)\ge0$ on every pair. As a result
+$\ip{b}{h-b}=\ip{b}{Hu}\ge0$ and
+\begin{align*}
+ \|b\|_2^2&\le 2\ip{b}{h}-\|b\|_2^2\\
+ &\le\sum_x\pi_x\big(h_x^2-(|h_x|-\lambda)_+^2\big).
+\end{align*}
+The last inequality maximizes $2a h_x-a^2$ over $|a|\le\lambda$.
+
+The edges touching $\{u\ne0\}$ have total $D_e\rho_e^2$ mass
+at most $\pi\{u\ne0\}\le\|b\|_2^2/\lambda^2$. On the remaining
+edges $\diff_e f=\diff_e(f-u)$, so their $D$-energy is bounded
+by $\en_B(f-u)=\|b\|_2^2$. We conclude that
+\[
+ \sum_e D_e\rho_e^2
+ \min\left\{\lambda^2,\left|\frac{\diff_e f}{\rho_e}\right|^2\right\}
+ \le 2\|b\|_2^2 .
+\]
+Integrate with weight $\lambda^{q-3}\dd\lambda$ over $(0,\infty)$.
+For a scalar $a$, the integrals of $\min\{\lambda^2,a^2\}$ and
+$a^2-(|a|-\lambda)_+^2$ with this weight are respectively
+$2|a|^q/[q(2-q)]$ and $2|a|^q/[q(q-1)(2-q)]$, by splitting at $|a|$.
+This proves \eqref{eq:low}.
+\end{proof}
+
+\section{Lengths from the entropy of the resolvent}\label{sec:entropy}
+
+Let $K_t=R_t^2$, where the square denotes matrix multiplication.
+For probability rows $a,b$ use the Hellinger distance
+$\HH(a,b)=(\sum_z(\sqrt{a_z}-\sqrt{b_z})^2)^{1/2}$.
+For $e=\{x,y\}$ define
+\begin{equation}\label{eq:w}
+ \HH_e(K_t)=\HH(K_t(x,\cdot),K_t(y,\cdot)),\qquad
+ w_e=\int_0^\infty\HH_e(K_t)^2\dd t .
+\end{equation}
+The length used for large exponents will be $\sqrt{w_e}$.
+
+The following transitions will be useful twice. For $0\le t\le s$
+and $s>0$ let
+\begin{equation}\label{eq:transition}
+ U_{t,s}=R_sR_t^{-1}=\frac ts I+\left(1-\frac ts\right)R_s,
+ \qquad Q_{t,s}=U_{t,s}^2.
+\end{equation}
+Both are stochastic and self-adjoint on $\ell_2(\pi)$.
+They are functions of $L$ and hence commute.
+In particular $K_t Q_{t,s}=K_s$, and both families obey the
+composition rule, for instance $Q_{t,s}Q_{s,v}=Q_{t,v}$.
+Hellinger distance decreases when both rows are multiplied by
+the same stochastic matrix. Indeed Cauchy--Schwarz in each column
+shows that the affinity $\sum_z\sqrt{a_z b_z}$ increases.
+Thus $t\mapsto\HH_e(K_t)$ is nonincreasing.
+
+\begin{lemma}\label{lem:entropy}
+For every pair $e$, $0<w_e<\infty$. For any $D\preceq B$,
+\begin{equation}\label{eq:entropy}
+ \sum_e D_e w_e\le \tfrac14 m\log N .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider the weighted sum of row entropies
+\[
+ S(t)=-\sum_{x,z}\pi_x R_t(x,z)\log R_t(x,z).
+\]
+It lies between zero and $m\log N$. In the following calculation
+logarithms of matrices are taken entrywise. The two identities
+\[
+ R'_t=-LK_t,\qquad tLK_t=R_t-K_t
+\]
+explain the use of squared resolvents in \eqref{eq:w}.
+For a matrix $P$ write $P_z=P(\cdot,z)$. For $t>0$ the rows
+are strictly positive and have constant sum, so
+\begin{align*}
+ S'(t)
+ &=\sum_z\ip{L(K_t)_z}{\log (R_t)_z}\\
+ &\ge \sum_z\ip{L(K_t)_z}{\log (K_t)_z}.
+\end{align*}
+Indeed the difference between the two sums equals
+\[
+ \frac1t\sum_{x,z}\pi_x
+ \big(R_t(x,z)-K_t(x,z)\big)
+ \big(\log R_t(x,z)-\log K_t(x,z)\big)\ge0 .
+\]
+Cauchy--Schwarz applied to $u^{-1/2}$ on the interval with endpoints
+$a,b>0$ gives
+$(a-b)(\log a-\log b)\ge4(\sqrt a-\sqrt b)^2$.
+Expanding the form of $L$ and using $D\preceq B$ on the square
+roots of the columns, we obtain
+\[
+ S'(t)\ge4\sum_e B_e\HH_e(K_t)^2
+       \ge4\sum_e D_e\HH_e(K_t)^2 .
+\]
+Integration proves \eqref{eq:entropy}. Taking $D=B$ gives
+finiteness on all $B$-edges. For every other pair use the triangle
+inequality along a fixed $B$-path and Cauchy--Schwarz. Positivity
+follows from continuity at $K_0=I$.
+\end{proof}
+
+\section{Two bounds for squared resolvents}
+
+The transitions in \eqref{eq:transition} allow a finite version of
+Rota's martingale argument \cite{Rota} at an arbitrary list of times.
+
+\begin{lemma}\label{lem:rota}
+Let $0<t_1<\dots<t_J$ and let $h$ be a real function on $V$.
+For $a>1$ and $r>2$ we have
+\begin{align}
+ \left\|\max_{1\le j\le J}|K_{t_j}h|\right\|_a
+ &\lesssim_a\|h\|_a,\label{eq:max}\\
+ \left\|\left(\sum_{j<J}|(K_{t_j}-K_{t_{j+1}})h|^2\right)^{1/2}\right\|_r
+ &\lesssim_r\|h\|_r .\label{eq:square}
+\end{align}
+The estimate \eqref{eq:max} holds also for $R_{t_j}$.
+\end{lemma}
+
+\begin{proof}
+Start an inhomogeneous Markov chain $X_0,\ldots,X_J$
+with law $\pi/m$ and transitions $U_{t_{j-1},t_j}$, where $t_0=0$.
+Each marginal has law $\pi/m$. The transition from $0$ to $j$ is
+$R_{t_j}$ by composition. This matrix is reversible, so
+\begin{align*}
+ M_j&=\E[h(X_0)\mid X_j,\ldots,X_J]=(R_{t_j}h)(X_j),\\
+ \E[M_j\mid X_0]&=(K_{t_j}h)(X_0).
+\end{align*}
+The variables $M_J,\ldots,M_0$ form a martingale ending at $h(X_0)$.
+Conditional Jensen applied to the maximum norm and to the Euclidean
+norm of the differences reduces \eqref{eq:max} and \eqref{eq:square}
+to the finite martingale estimates below. Replacing the probability
+$\pi/m$ by $\pi$ scales both sides equally.
+
+Let $Z_0,\ldots,Z_k$ be a finite real martingale on a finite
+probability space. For $Z^*=\max_i|Z_i|$, the disjoint events
+of first crossing a level give
+\[
+ \lambda\Pr(Z^*>\lambda)
+ \le \E\big[|Z_k|\ind_{\{Z^*>\lambda\}}\big].
+\]
+Integrating against $a\lambda^{a-2}\dd\lambda$ and applying
+H\"older gives $\|Z^*\|_a\le a\|Z_k\|_a/(a-1)$.
+Next put $b_i=Z_i-Z_{i-1}$ and $S_i^2=\sum_{l=1}^i b_l^2$.
+The mean value theorem gives
+\[
+ S_i^r-S_{i-1}^r\lesssim_r S_{i-1}^{r-2} b_i^2+|b_i|^r .
+\]
+Taking expectations in the first term, the martingale property
+allows us to replace $b_i^2$ by $Z_i^2-Z_{i-1}^2$.
+Summation by parts and the monotonicity of $S_i$ then give
+\[
+ \sum_i \E[S_{i-1}^{r-2} b_i^2]\le\E[S_k^{r-2}Z_k^2].
+\]
+For the other term use
+\[
+ |x+y|^r-|x|^r-r|x|^{r-2}xy\ge c_r|y|^r .
+\]
+For $y\ne0$ divide by $|y|^r$. The resulting function of $x/y$
+is strictly positive by strict convexity, continuous, and tends to
+infinity at both ends by the second order expansion of $|x|^r$.
+Taking $x=Z_{i-1}$ and $y=b_i$ and summing expectations gives
+$\sum_i\E|b_i|^r\lesssim_r\E|Z_k|^r$.
+Consequently
+\[
+ \|S_k\|_r^r
+ \lesssim_r \|S_k\|_r^{r-2}\|Z_k\|_r^2+\|Z_k\|_r^r
+\]
+by H\"older. This proves $\|S_k\|_r\lesssim_r\|Z_k\|_r$.
+
+Finally $R_t=\int_0^1 K_{ut}\dd u$, as one sees on each eigenspace.
+Applying \eqref{eq:max} at the times $ut_j$ and using Minkowski
+proves the maximal estimate for $R_t$.
+\end{proof}
+
+\section{A weighted Riesz estimate above exponent two}\label{sec:large}
+
+\begin{lemma}\label{lem:high}
+Let $D\preceq B$, let $\pi$ be any positive vertex measure and
+let $w_e$ be defined by \eqref{eq:w}. For $2<r<\infty$,
+\begin{equation}\label{eq:high}
+ \sum_e D_e w_e
+ \left|\frac{\diff_e f}{\sqrt{w_e}}\right|^r
+ \lesssim_r \|Hf\|_r^r .
+\end{equation}
+\end{lemma}
+
+The proof combines a Hilbert space estimate with a pointwise bound
+in terms of a sum of positive averages. We localize this sum by
+using the same set of vertices at every scale.
+
+\begin{proof}
+Write $\nu_e=D_e w_e$. Fix $u>0$ and a finite consecutive range of
+integers $j_0\le j\le j_1$ and set $t_j=u2^j$. For any family
+$g=(g_j)$ of real vertex functions put
+\[
+ F=\sum_j\sqrt{t_j}\,K_{t_j}g_j,\qquad
+ Tg(e)=\frac{\diff_e F}{\sqrt{w_e}},\qquad A=\sum_j g_j^2.
+\]
+We first prove that, uniformly in $u$ and the range of indices,
+\begin{equation}\label{eq:synth}
+ \|Tg\|_{\ell_r(\nu)}\lesssim_r\|\sqrt A\|_r.
+\end{equation}
+
+\paragraph{Two elementary bounds.}
+Since $D\preceq B$,
+\begin{equation}\label{eq:l2}
+ \|Tg\|_{\ell_2(\nu)}^2\le\|HF\|_2^2
+ \lesssim \sum_j\|g_j\|_2^2 .
+\end{equation}
+For the second inequality expand in an orthonormal eigenbasis of $L$.
+On each positive eigenvalue $\lambda$ use Cauchy--Schwarz and
+\[
+ \sum_j\frac{t_j\lambda}{(1+t_j\lambda)^4}\lesssim1 ,
+\]
+by summing geometric series on either side of $t_j\lambda=1$.
+The constant eigenvector has zero contribution.
+
+We also have
+\begin{equation}\label{eq:row}
+ |Tg(e)|^2\le 4\sum_j
+ \big((K_{t_j}g_j^2)(x)+(K_{t_j}g_j^2)(y)\big).
+\end{equation}
+Indeed for probability rows $a,b$ and a real vector $v$ we can factor
+$a_z-b_z=(\sqrt{a_z}-\sqrt{b_z})(\sqrt{a_z}+\sqrt{b_z})$ to get
+\[
+ \left|\sum_z(a_z-b_z)v_z\right|
+ \le\HH(a,b)\left(2\sum_z(a_z+b_z)v_z^2\right)^{1/2}.
+\]
+Apply this with the two rows of $K_{t_j}$ and $v=g_j$.
+Cauchy--Schwarz in $j$ now gives \eqref{eq:row}, since by
+monotonicity and \eqref{eq:w}
+\[
+ \sum_j t_j\HH_e(K_{t_j})^2
+ \le 2\sum_j\int_{t_j/2}^{t_j}\HH_e(K_t)^2\dd t\le2w_e.
+\]
+
+\paragraph{Localization.}
+Define a nonnegative function on vertices by
+\[
+ \Theta=\sum_j(I+2R_{t_j}+K_{t_j})g_j^2 .
+\]
+We claim
+\begin{equation}\label{eq:theta}
+ \|\Theta\|_{r/2}\lesssim_r\|A\|_{r/2}.
+\end{equation}
+To prove this take a nonnegative test function $v$.
+Self-adjointness and positivity give
+\[
+ \ip{\Theta}{v}
+ \le \ip{A}{v+2\max_j R_{t_j}v+\max_j K_{t_j}v}.
+\]
+Apply H\"older and Lemma~\ref{lem:rota} at exponent $r/(r-2)$
+and use duality.
+
+Fix $\alpha>0$ and put $G=\{x:\Theta(x)\le\alpha^2\}$ and
+$g_j^0=g_j\ind_G$. The key point is that
+\begin{equation}\label{eq:good}
+ \left\|\sum_j K_{t_j}(g_j^0)^2\right\|_\infty\le\alpha^2
+\end{equation}
+on the entire vertex set. To see this, consider the functions
+\[
+ V_i=\sum_{j\ge i}Q_{t_i,t_j}(g_j^0)^2 .
+\]
+By \eqref{eq:transition}, $Q_{t_i,t_j}$ is bounded entrywise by
+$I+2R_{t_j}+K_{t_j}$ when $j\ge i$. Therefore
+$V_i\le\Theta\le\alpha^2$ on $G$.
+At $x\notin G$ the immediate contribution vanishes. Thus
+$V_{j_1}(x)=0$, and for $i<j_1$ the composition rule gives
+\[
+ V_i(x)=(Q_{t_i,t_{i+1}}V_{i+1})(x).
+\]
+Since $Q_{t_i,t_{i+1}}$ is stochastic, backward induction shows
+$V_i\le\alpha^2$ everywhere. Applying $K_{t_{j_0}}$ to
+$V_{j_0}$ proves \eqref{eq:good}.
+
+Combining \eqref{eq:row} and \eqref{eq:good} gives
+$|Tg^0|\le\sqrt{8}\,\alpha$. Apply \eqref{eq:l2} to $g-g^0$
+and use Chebyshev's inequality to obtain
+\[
+ \nu\{e:|Tg(e)|>4\alpha\}
+ \lesssim \alpha^{-2}\sum_x\pi_x A(x)\ind_{\{\Theta(x)>\alpha^2\}}.
+\]
+Integrate against $\alpha^{r-1}\dd\alpha$. Since $r>2$, the integral
+of $\alpha^{r-3}$ up to $\sqrt{\Theta(x)}$ equals
+$\Theta(x)^{r/2-1}/(r-2)$. Thus
+\begin{align*}
+ \|Tg\|_{\ell_r(\nu)}^r
+ &\lesssim_r\sum_x\pi_x A(x)\Theta(x)^{r/2-1}\\
+ &\le C_r\|A\|_{r/2}\|\Theta\|_{r/2}^{r/2-1}
+ \lesssim_r\|A\|_{r/2}^{r/2},
+\end{align*}
+where we used H\"older and \eqref{eq:theta}. This proves
+\eqref{eq:synth}.
+
+\paragraph{Recovery of the gradient.}
+Take $h=Hf$ and $g_j=(K_{t_j}-K_{2t_j})h$. Apply
+\eqref{eq:square} to the times from $t_{j_0}$ through $2t_{j_1}$.
+Together with \eqref{eq:synth} this gives
+$\|Tg\|_{\ell_r(\nu)}\lesssim_r\|h\|_r$.
+Integrate these edge vectors over $1\le u\le2$ with measure
+$\dd u/u$. Minkowski gives the same bound up to a constant.
+The substitution $t=u2^j$ joins consecutive intervals in the
+integral of $F$. As $j_0\to-\infty$ and $j_1\to\infty$ its limit is
+\[
+ \int_0^\infty\sqrt{t}\,K_t(K_t-K_{2t})h\,\frac{\dd t}{t}
+ =\gamma H^\dagger h,
+\]
+where
+\[
+ \gamma=\int_0^\infty
+ \frac{(1+v)^{-2}-(1+2v)^{-2}}{\sqrt v\,(1+v)^2}\dd v .
+\]
+Indeed the constant eigenspace contributes zero. On each eigenspace
+with eigenvalue $\lambda>0$ substitute $v=t\lambda$.
+The scalar integral converges absolutely and $0<\gamma<\infty$.
+There are only finitely many eigenspaces, so convergence holds
+in every norm used here. The integrated edge vectors therefore
+converge to $\gamma\diff_e(H^\dagger Hf)/\sqrt{w_e}$.
+As $H^\dagger Hf$ differs from $f$ by a constant, this proves
+\eqref{eq:high}.
+\end{proof}
+
+\section{Changing the exponent on the edge space}\label{sec:compare}
+
+We first record a duality statement on the $B$-edges. Let
+$\sigma_e>0$ there and define
+\[
+ J_\sigma f(e)=\frac{\diff_e f}{\sigma_e},
+ \qquad \mu_e=B_e\sigma_e^2.
+\]
+If $1<s<\infty$ and $\|J_\sigma g\|_{\ell_s(\mu)}
+\le C_s\|Hg\|_s$ for all real $g$, then
+\begin{equation}\label{eq:reverse}
+ \|Hf\|_{s'}\le 2 C_s\|J_\sigma f\|_{\ell_{s'}(\mu)},
+ \qquad s'=\frac{s}{s-1}.
+\end{equation}
+Indeed take $g=H^\dagger v$, so $Hg=v-\bar v$ with
+$\bar v=m^{-1}\sum_x\pi_x v_x$. We have
+\[
+ \ip{Hf}{v}=\ip{Hf}{Hg}
+ =\langle J_\sigma f,J_\sigma g\rangle_\mu .
+\]
+Use H\"older and $\|v-\bar v\|_s\le2\|v\|_s$ and take the
+supremum over $\|v\|_s\le1$. The identity of forms here uses
+the weights $B$ that define $H$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:comparison}]
+We may assume the values $f_x\in L_p$ are distinct.
+Indeed, for $\eps>0$ one may first replace them by
+$(f_x,\eps e_x)$ in the $\ell_p$ sum of $L_p$ and $\ell_p^N$,
+where $e_x$ denotes a distinct coordinate unit vector. This sum
+embeds isometrically in $L_p$ by using half the interval for the
+first space and disjoint equal subintervals of the other half for
+the coordinates, with the appropriate normalizations. Let
+$\eps\downarrow0$ after the estimate. As explained above, we
+may also assume $B$ is connected.
+
+Set $d_e=\|\diff_e f\|_p$, $E_B=\en_B(f)$ and $E_D=\en_D(f)$.
+Suppose $E_D>0$ since the other case is immediate.
+For each choice of $\pi$ below put
+\[
+ Y=\sum_x\pi_x\|(Hf)_x\|_p^p .
+\]
+We apply scalar estimates at exponent $p$ to the real functions
+$x\mapsto f_x(z)$ and integrate in $z\in[0,1]$. Representatives
+of the finitely many functions may be fixed once and for all.
+Every measure, matrix and weight is independent of $z$.
+
+\smallskip
+\noindent\emph{The case $p>2$.}
+Take $\pi_x=\sum_{e\ni x} B_e d_e^2$. It is positive and has total
+mass $m=2E_B$. Lemma~\ref{lem:low} on the $B$-edges themselves,
+with $\rho_e=d_e$ and $q=p/(p-1)$, applies with equality in the
+incidence condition. By \eqref{eq:reverse} with $\sigma_e=d_e$,
+\[
+ Y\lesssim_p\sum_e B_e d_e^2
+       \frac{\|\diff_e f\|_p^p}{d_e^p}=E_B .
+\]
+Using Lemma~\ref{lem:high} with the original $D$ gives
+\[
+ \sum_e D_e w_e\left(\frac{d_e}{\sqrt{w_e}}\right)^p\lesssim_p Y .
+\]
+H\"older on the edge space of mass $\sum_e D_e w_e$ followed by
+Lemma~\ref{lem:entropy} yields
+\[
+ E_D\lesssim_p Y^{2/p}(m\log N)^{1-2/p}
+ \lesssim_p E_B(\log N)^{1-2/p}.
+\]
+
+\smallskip
+\noindent\emph{The case $1<p<2$.}
+Take $\pi_x=\sum_{e\ni x}D_e d_e^2+E_D/N$, so that $m=3E_D$.
+Now Lemma~\ref{lem:low} with $\rho_e=d_e$ gives $E_D\lesssim_p Y$.
+Apply Lemma~\ref{lem:high} on the $B$-edges themselves at
+$r=p/(p-1)$, followed by \eqref{eq:reverse} with $\sigma_e=\sqrt{w_e}$.
+H\"older and Lemma~\ref{lem:entropy} for $B\preceq B$ give
+\begin{align*}
+ Y&\lesssim_p \sum_e B_e w_e
+             \left(\frac{d_e}{\sqrt{w_e}}\right)^p\\
+ &\le E_B^{p/2}\left(\sum_e B_e w_e\right)^{1-p/2}
+ \lesssim_p E_B^{p/2}(E_D\log N)^{1-p/2}.
+\end{align*}
+Divide the resulting bound for $E_D$ by $E_D^{1-p/2}$ and raise
+to the power $2/p$. This gives
+$E_D\lesssim_p E_B(\log N)^{2/p-1}$.
+
+At $p=2$ integrate the scalar form comparison directly.
+This completes the proof.
+\end{proof}
+
+\section{The endpoint and matching lower bounds}\label{sec:lower}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $1<p<\infty$ apply Theorem~\ref{thm:comparison} to the inclusion
+of an $N$-point subset of $L_p$ and use \eqref{eq:duality}.
+Taking square roots gives the asserted upper bound since $N\le n$.
+The implicit constant can be enlarged so that the distortion bound
+is at least one also at $N=2$.
+
+For $p=1$ we use the theorem of Chang, Naor and Ren
+\cite[Theorem~20, p.~14]{CNR}, which gives the upper bound
+$O(\sqrt{\log N})$ for every $N$-point subset of $\ell_1$.
+To pass to our model, let $f_x\in L_1$ for $x\in V$.
+For each nonempty proper subset $A$ of $V$ define
+\[
+ c_A=\int_0^1
+ \left(\min_{x\in A}f_x(z)-\max_{y\notin A} f_y(z)\right)_+\dd z .
+\]
+Each integrand is measurable and bounded by a sum of absolute
+values of the given functions. It is the length of the set of
+thresholds $t$ for which $\{x:f_x(z)>t\}=A$. The length of the
+thresholds separating two real values is their absolute difference.
+Summing over cuts and integrating shows that
+$x\mapsto(c_A\ind_A(x))_A$ realizes all $L_1$ distances isometrically
+in finite dimensional $\ell_1$.
+
+For the lower bounds we work inside finite dimensional $\ell_p$,
+which isometrically embeds in $L_p$ using normalized indicators
+of disjoint intervals.
+
+\smallskip
+\noindent\emph{The cube for $1\le p\le2$.}
+Set $k=\lfloor\log_2 n\rfloor$. For any Hilbert map $F$ on
+$\{-1,1\}^k$, with uniform signs $\eps$ and $\eps^{(i)}$ obtained by
+flipping sign $i$, one has
+\[
+ \E\|F(\eps)-F(-\eps)\|^2
+ \le\sum_{i=1}^k\E\|F(\eps)-F(\eps^{(i)})\|^2.
+\]
+Expand $F$ in the orthonormal basis of sign monomials
+$\prod_{i\in S}\eps_i$. Orthogonality and the dimension count
+give the basis property. The squared norm of each coefficient
+enters with factor $4\ind_{\{|S|\text{ odd}\}}$ on the left and
+$4|S|$ on the right. Noncontraction on antipodes and the Lipschitz
+bound $C$ on edges give $4k^{2/p}\le4kC^2$, as required.
+
+\smallskip
+\noindent\emph{Iterated quadrilaterals for $p>2$.}
+For $n\ge4$ set $k=\lfloor\log_4 n\rfloor$ and $\delta=k^{-1/p}$.
+Start with an edge of length one between two points on the first
+coordinate axis. At each of $k$ stages, for every current edge
+with endpoints $a,b$ and length $l$, choose a fresh unit coordinate
+vector $v$ and insert
+\[
+ z_\pm=\frac{a+b}{2}\pm\frac{\delta l}{2}v .
+\]
+Use different new coordinates for different edges and keep all
+previous points. Replace the edge by the four edges joining its
+ends to $z_+$ and $z_-$. All points are distinct and the number
+of points is $2+2(4^k-1)/3\le4^k$. Every level $j$ edge has length
+$r^j$ with $r=(1+\delta^p)^{1/p}/2$. Each inserted pair is at
+distance $\delta l$.
+
+For any noncontracting Hilbert map with Lipschitz constant $C$,
+let $A_j$ be the sum of squared image lengths of the level $j$ edges.
+In a Hilbert quadrilateral the sum of the squared sides exceeds
+or equals the sum of the squared diagonals. Their difference is
+four times the squared distance between the diagonal midpoints.
+Using the old edge and the new pair as diagonals gives
+\[
+ A_{j+1}\ge A_j+\delta^2(4r^2)^j,\qquad
+ A_k\le C^2(4r^2)^k\le C^2 e^{2/p}.
+\]
+Here $4r^2=(1+1/k)^{2/p}\ge1$, so $C\ge e^{-1/p}k^{1/2-1/p}$.
+For $2\le n<4$ the lower bound follows from $c_2^n(L_p)\ge1$
+after adjusting the constant.
+\end{proof}
+
+\paragraph{AI disclosure and formal verification.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI's Codex, using GPT models, developed the proof, prepared
+the manuscript and conducted internal mathematical checks.
+Separate work with Lean~4 and Mathlib concerns selected intermediate
+estimates. No complete formal verification of either theorem is
+claimed. The proofs here are independent of that work.
+
+\begin{thebibliography}{99}
+\bibitem{BHV}
+R.~Ba\~nuelos, M.~Hormozi and A.~Volberg,
+\emph{The Br\'ezis--Strauss decomposition and its applications},
+arXiv:2612.06870 (2026).
+
+\bibitem{CNR}
+A.~Chang, A.~Naor and K.~Ren,
+\emph{Random zero sets with local growth guarantees},
+arXiv:2410.21931v3 (2025).
+
+\bibitem{CJLL}
+R.~Chen, R.~Jiang, B.~Li and H.-Q.~Li,
+\emph{The Coulhon--Duong conjecture for the Riesz transform
+on complete Riemannian manifolds},
+arXiv:2609.23503 (2026).
+
+\bibitem{LLR}
+N.~Linial, E.~London and Y.~Rabinovich,
+\emph{The geometry of graphs and some of its algorithmic applications},
+Combinatorica \textbf{15} (1995), 215--245.
+
+\bibitem{NR}
+A.~Naor and K.~Ren,
+\emph{Euclidean embedding, randomized clustering, and Lipschitz
+extension for finite and doubling subsets of $L_p$ when $p>2$},
+arXiv:2502.10543v3 (2026).
+
+\bibitem{Rota}
+G.-C.~Rota,
+\emph{An \textquotedblleft alternierende Verfahren\textquotedblright{}
+for general positive operators},
+Bull. Amer. Math. Soc. (1962), doi:10.1090/S0002-9904-1962-10737-X.
+
+\bibitem{W}
+Z.~Wang,
+\emph{Endpoint Riesz transforms on normalized graphs},
+arXiv:2609.28531 (2026).
+\end{thebibliography}
+\end{document}
+
