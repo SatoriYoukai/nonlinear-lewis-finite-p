@@ -1,12 +1,13 @@
 # Graph inequalities for the nonlinear Lewis problem
 
-This project proves the upper bound in the accompanying [paper](../submission/main.pdf) for every real $1<p<\infty$. It establishes the graph comparison in Theorem 2, constructs simultaneous embeddings into real $L_2([0,1])$ and bounds the exact distortion supremum. The upper bound at $p=1$ and all lower bounds remain outside this release.
+This project proves the matching estimates of the [paper](../submission/main.pdf) for every fixed real $1<p<\infty$ in the exact unit interval model. The project also verifies the lower bound for $p=1$. The sharp upper bound at $p=1$ remains outside the formalization.
 
 ## Main results
 
 * [`comparison_lp`](Embed/Comparison.lean) proves the graph inequality for arbitrary maps into real $L_p([0,1])$, including repeated values. The weights can be sparse.
 * [`embedding_upper`](Embed/Upper.lean) chooses a positive constant $A_p$ before the integer $n\ge2$ and the set $s$ of between two and $n$ points. Membership in [`admissible s`](Embed/Upper.lean) includes a single map from $s$ to the target Hilbert space and the two metric bounds for every pair.
 * [`distortion_upper`](Embed/Distortion.lean) gives $c_2^n(L_p)\le A_p(\log n)^{|1/2-1/p|}$. Here `c₂` is the infimum of admissible constants. The definition `c₂n` takes the supremum over all eligible finite sets. The proof checks nonemptiness and the necessary order bounds.
+* [`distortion_lower` and `distortion_sharp`](Lower/Sharp.lean) give the matching lower bound for $1\le p<\infty$ and the two-sided estimates for $1<p<\infty$, respectively.
 
 ## Scalar results and conventions
 
@@ -69,23 +70,34 @@ Here $V$ is any finite set with at least two vertices. The coordinate set is arb
 2. [Open-set separation](Embed/SeparateCore.lean) uses a relaxed box to avoid any closedness requirement on the cone of squared Euclidean distances. For a squared-energy comparison constant $C$, the inequalities on distinct pairs are $d_{ij}^2<x_{ij}<(2C+3)d_{ij}^2$. Diagonal coordinates are free in the box. [The signed weight argument](Embed/Signed.lean) turns a separating functional into symmetric nonnegative graphs by removing the diagonal and adding the transpose of each signed part. This rules out separation and yields [a finite-coordinate witness](Embed/Separate.lean).
 3. [Normalized indicators of disjoint intervals](Embed/Euclidean.lean) give an isometry into real $L_2([0,1])$. [Taking square roots](Embed/Realize.lean) gives both metric bounds. [The final scaling](Embed/Scale.lean) absorbs the additive three using $\log n\ge\log 2$ and divides the exponent by two. This variant changes the multiplicative constant in the separation argument.
 
+## Lower bounds
+
+The formal proof gives the same powers of the logarithm as Section 7. It uses a different proof of the cube inequality and a smaller coordinate space for the iterated quadrilaterals. It also uses one common choice of integer depth.
+
+* [Finite-coordinate realization](Lower/Isometry.lean) uses normalized indicators of disjoint subintervals to preserve all real $\ell_p$ distances. [Transfer to the supremum](Lower/Transfer.lean) preserves the cardinality by injectivity. A Hilbert map on the image of the witness set pulls back to the coordinate vectors in the witness set. The proof assigns zero elsewhere. The pairwise conditions apply only within the witness set.
+* For $1\le p\le 2$, the [Boolean cube](Lower/Cube.lean) has $2^k$ points in $\{0,1\}^k$. The [antipodal inequality](Lower/CubeEnergy.lean) follows by induction on the dimension using the Hilbert quadrilateral inequality. If every squared edge length in the image is at most $L^2$, the sum of the squared distances to the antipodes is at most $2^k kL^2$. Noncontraction bounds that sum from below by $2^k k^{2/p}$.
+* For $p>2$, [one quadrilateral](Lower/Corner.lean) inserts two points by displacing the midpoint by $\pm k^{-1/p}$ times half the parent edge length in a common unused coordinate. The [recursive argument](Lower/Diamond.lean) reuses the remaining coordinates in the four subtrees. Each subtree has its own estimate for the same map and the same distortion $L$. Taking unions allows point coincidences and gives at most $2\cdot4^k$ points. Starting from a unit edge, the [resulting inequality](Lower/Rate.lean) gives $k(k^{-1/p})^2\le (1+1/k)^{2k/p} L^2$. [The scalar bound](Lower/RatePower.lean) controls the accumulated factor by $e^{2/p}$.
+* [The integer depth](Lower/Log.lean) is $k=\lfloor\log_8 n\rfloor$. For $k\ge1$ both cardinalities fit within $n$. For $2\le n<8$ the proof uses that distortion is at least one. The lower constant can be taken as $e^{-1/p}/(2\log 8)^{|1/2-1/p|}$.
+* [The distance-coordinate map](Lower/Bounded.lean) supplies an admissible distortion $\sqrt n$ on each eligible set, including at $p=1$. This ensures that the real infimum is over a nonempty family and the set defining the supremum is bounded above. The endpoint estimate of order $\sqrt{\log n}$ is not invoked.
+
 ## Reproduction
 
 Use Lean `v4.33.1` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The [manifest](lake-manifest.json) pins transitive dependencies. With Elan installed, run these commands from this directory. The first command downloads compatible precompiled Mathlib dependencies.
 
 ```sh
 lake exe cache get
-lake build Embed
+lake build Lower
 lake env lean Audit.lean
 lake env lean BridgeAudit.lean
 lake env lean ScalarAudit.lean
 lake env lean EmbedAudit.lean
+lake env lean LowerAudit.lean
 ```
 
-[Audit.lean](Audit.lean) checks 45 theorems in `Lewis`, [BridgeAudit.lean](BridgeAudit.lean) checks 28 in `Bridge`, [ScalarAudit.lean](ScalarAudit.lean) checks 96 in `Scalar`, and [EmbedAudit.lean](EmbedAudit.lean) checks 25 in `Embed`. [LocalAudit.lean](Lewis/LocalAudit.lean) is a smaller overlapping check of the entropy and localization arguments. To repeat it after the build, run `lake env lean Lewis/LocalAudit.lean`.
+[Audit.lean](Audit.lean) checks 45 theorems in `Lewis`, [BridgeAudit.lean](BridgeAudit.lean) checks 28 in `Bridge`, [ScalarAudit.lean](ScalarAudit.lean) checks 96 in `Scalar`, [EmbedAudit.lean](EmbedAudit.lean) checks 25 in `Embed`, and [LowerAudit.lean](LowerAudit.lean) checks 25 in `Lower`. [LocalAudit.lean](Lewis/LocalAudit.lean) is a smaller overlapping check of the entropy and localization arguments. To repeat it after the build, run `lake env lean Lewis/LocalAudit.lean`.
 
 ## Verification of this release
 
-A clean source-by-source build compiled all 83 Lean files without warnings. The audits reported 194 distinct public theorems, each using a subset of `propext`, `Classical.choice` and `Quot.sound`. The overlapping local checks account for 18 additional reports.
+A clean source-by-source build compiled all 98 Lean files without warnings. The six diagnostic files produced 237 reports for 219 distinct public theorems. The 18 repeated checks came from `Lewis/LocalAudit.lean`. Every theorem used a subset of `propext`, `Classical.choice` and `Quot.sound`.
 
-An independent replay in a fresh Linux project directory verified all 86 input files, including the toolchain and both Lake configuration files, then ran `lake build Embed` and `lake env lean EmbedAudit.lean`. Both completed without warnings. The replay reused precompiled dependencies after checking the pinned revisions. A fresh network download of those dependencies was not tested.
+An independent replay in a fresh Linux project directory verified all 101 input files, including the toolchain and both Lake configuration files. It ran `lake build Lower` and `lake env lean LowerAudit.lean` without warnings. The replay reused precompiled dependencies after checking the pinned revisions. A fresh network download of the dependency cache was not tested.

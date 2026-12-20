@@ -1,6 +1,6 @@
 name = "lewis"
 version = "0.1.0"
-defaultTargets = ["Lewis", "Bridge", "Scalar", "Embed"]
+defaultTargets = ["Lewis", "Bridge", "Scalar", "Embed", "Lower"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,6 @@ name = "Scalar"
 
 [[lean_lib]]
 name = "Embed"
+
+[[lean_lib]]
+name = "Lower"

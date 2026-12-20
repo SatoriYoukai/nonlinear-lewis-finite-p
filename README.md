@@ -10,11 +10,14 @@ Theorem 2 compares two graph Dirichlet forms under scalar domination. Its proof 
 
 ## Formal verification
 
-The [Lean project](lean/README.md) proves Theorem 2 and the upper bound in Theorem 1 for every real $1<p<\infty$. In particular, it proves
+The [Lean project](lean/README.md) proves both sides of Theorem 1 for every real $1<p<\infty$, as well as its lower bound at $p=1$. It also proves Theorem 2. The only part of Theorem 1 outside this formalization is the upper bound at $p=1$.
+
+For each real $p>1$, the [main Lean theorem](lean/Lower/Sharp.lean) gives positive constants $b_p\le A_p$ with
 
 $$
-\forall p>1\quad \exists A_p>0\quad \forall n\ge2,\qquad
-c_2^n(L_p([0,1]))\le A_p(\log n)^{|1/2-1/p|}.
+b_p (\log n)^{|1/2-1/p|}
+\le c_2^n(L_p([0,1]))\le A_p(\log n)^{|1/2-1/p|}
+\qquad (n\ge 2).
 $$
 
 Both the input and the Hilbert target are real function spaces modulo almost-everywhere equality on the unit interval. [The embedding theorem](lean/Embed/Upper.lean) gives a single noncontracting map for every eligible finite set, with a simultaneous upper bound on all pairs. [The distortion theorem](lean/Embed/Distortion.lean) takes the infimum over admissible distortions and the supremum over those sets.
@@ -29,10 +32,12 @@ Both the input and the Hilbert target are real function spaces modulo almost-eve
 | Theorem 2, real $L_p$ energy comparison | [Lewis.Bridge.comparison_lp](lean/Embed/Comparison.lean) |
 | Section 1, separation and Hilbert realization | [separate](lean/Embed/Separate.lean), [realize](lean/Embed/Realize.lean) |
 | Theorem 1, upper bound for $1<p<\infty$ | [Lewis.Bridge.embedding_upper](lean/Embed/Upper.lean), [Lewis.Bridge.distortion_upper](lean/Embed/Distortion.lean) |
+| Section 7, cube and iterated quadrilateral witnesses | [cube](lean/Lower/Cube.lean), [diamond](lean/Lower/Rate.lean) |
+| Theorem 1, lower bound for $1\le p<\infty$ and two-sided bounds for $1<p<\infty$ | [Lewis.Bridge.distortion_lower and Lewis.Bridge.distortion_sharp](lean/Lower/Sharp.lean) |
 
 The proof of (9) works with positive vertex masses and strictly positive off-diagonal supply weights. The [perturbation argument](lean/Bridge/Perturb.lean) removes the latter restriction in the vector comparison. The [conditional reduction](lean/Bridge/Finite.lean) remains available separately.
 
-The formalization does not cover the upper bound at $p=1$ or the matching lower bounds. The manuscript and PDF are unchanged. Their formal verification note records the earlier state at the time of writing.
+The manuscript and PDF are unchanged. Their formal verification note records the earlier state at the time of writing.
 
 ## Reproducing the checks
 
@@ -55,14 +60,15 @@ The Lean project pins Lean 4.33.1 and the Mathlib revision in [lakefile.toml](le
 ```sh
 cd lean
 lake exe cache get
-lake build Embed
+lake build Lower
 lake env lean Audit.lean
 lake env lean BridgeAudit.lean
 lake env lean ScalarAudit.lean
 lake env lean EmbedAudit.lean
+lake env lean LowerAudit.lean
 ```
 
-[Audit.lean](lean/Audit.lean), [BridgeAudit.lean](lean/BridgeAudit.lean), [ScalarAudit.lean](lean/ScalarAudit.lean) and [EmbedAudit.lean](lean/EmbedAudit.lean) report the axioms of 194 distinct theorems. The allowed set is `propext`, `Classical.choice` and `Quot.sound`. See the [project instructions](lean/README.md) for scope, conventions and verification details.
+[Audit.lean](lean/Audit.lean), [BridgeAudit.lean](lean/BridgeAudit.lean), [ScalarAudit.lean](lean/ScalarAudit.lean), [EmbedAudit.lean](lean/EmbedAudit.lean) and [LowerAudit.lean](lean/LowerAudit.lean) report the axioms of 219 distinct theorems. The allowed set is `propext`, `Classical.choice` and `Quot.sound`. See the [project instructions](lean/README.md) for scope, conventions and verification details.
 
 ## Contributions
 
